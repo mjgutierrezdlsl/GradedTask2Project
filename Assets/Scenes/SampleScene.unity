@@ -200,7 +200,7 @@ Camera:
   m_Enabled: 1
   serializedVersion: 2
   m_ClearFlags: 2
-  m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
+  m_BackGroundColor: {r: 0.11050427, g: 0.09352086, b: 0.13962269, a: 0}
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
   m_FOVAxisMode: 0
@@ -510,6 +510,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _thrustSpeed: 5
   _rotationSpeed: 100
+  _spawnPoint: {fileID: 944425674}
+  _bulletPrefab: {fileID: 8348494598295072325, guid: d3394a5da24dcca7b8bfff1aab429105, type: 3}
 --- !u!114 &700843858
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -538,7 +540,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &772142270
 Transform:
   m_ObjectHideFlags: 0
@@ -567,7 +569,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _asteroidPrefab: {fileID: 625578269435482869, guid: a937d6b8f2b917852bc4145b7c5fd56d, type: 3}
-  _spawnRate: 1
+  _minSpawnRate: 1
+  _maxSpawnRate: 3
   _player: {fileID: 700843857}
 --- !u!1 &944425673
 GameObject:

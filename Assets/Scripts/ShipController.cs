@@ -8,6 +8,10 @@ public class ShipController : MonoBehaviour
     [SerializeField] private float _thrustSpeed = 5f;
     [SerializeField] private float _rotationSpeed = 100f;
 
+    [Header("Shooting Settings")]
+    [SerializeField] private Transform _spawnPoint;
+    [SerializeField] private Bullet _bulletPrefab;
+
     private Rigidbody2D _rigidbody;
     private Vector2 _inputDirection;
     private InputSystem_Actions _inputs;
@@ -33,6 +37,8 @@ public class ShipController : MonoBehaviour
 
     private void OnAttackPressed(InputAction.CallbackContext context)
     {
+        var bullet = Instantiate(_bulletPrefab, _spawnPoint.position, Quaternion.identity);
+        bullet.SetDirection(transform.up);
     }
 
     private void Update()
