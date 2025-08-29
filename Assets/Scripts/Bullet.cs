@@ -24,4 +24,12 @@ public class Bullet : MonoBehaviour
     {
         _rigidbody.MovePosition(_rigidbody.position + _direction.normalized * _moveSpeed * Time.fixedDeltaTime);
     }
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.collider.CompareTag("Asteroid"))
+        {
+            collision.collider.GetComponent<Asteroid>().TakeDamage();
+            Destroy(gameObject);
+        }
+    }
 }

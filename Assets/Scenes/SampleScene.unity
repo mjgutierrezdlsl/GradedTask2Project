@@ -509,7 +509,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _thrustSpeed: 5
-  _rotationSpeed: 100
+  _rotationSpeed: 200
   _spawnPoint: {fileID: 944425674}
   _bulletPrefab: {fileID: 8348494598295072325, guid: d3394a5da24dcca7b8bfff1aab429105, type: 3}
 --- !u!114 &700843858
@@ -540,7 +540,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &772142270
 Transform:
   m_ObjectHideFlags: 0
