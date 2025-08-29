@@ -8,6 +8,10 @@ public class ShipController : MonoBehaviour
     [SerializeField] private float _thrustSpeed = 5f;
     [SerializeField] private float _rotationSpeed = 100f;
 
+    [Header("Trail Settings")]
+    [SerializeField] private TrailRenderer _trail;
+    [SerializeField] ScreenWrapBehaviour _screenWrap;
+
     [Header("Shooting Settings")]
     [SerializeField] private Transform _spawnPoint;
     [SerializeField] private Bullet _bulletPrefab;
@@ -27,12 +31,19 @@ public class ShipController : MonoBehaviour
     {
         _inputs.Player.Enable();
         _inputs.Player.Attack.performed += OnAttackPressed;
+        _screenWrap.OnScreenWrap += OnScreenWrap;
     }
 
     private void OnDisable()
     {
         _inputs.Player.Attack.performed -= OnAttackPressed;
         _inputs.Player.Disable();
+        _screenWrap.OnScreenWrap -= OnScreenWrap;
+    }
+
+    private void OnScreenWrap()
+    {
+        _trail.Clear();
     }
 
     private void OnAttackPressed(InputAction.CallbackContext context)
