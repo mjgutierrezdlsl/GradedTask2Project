@@ -38,8 +38,21 @@ public class AsteroidSpawner : MonoBehaviour
     {
         var maxBounds = _camera.ScreenToWorldPoint(new(Screen.width, Screen.height));
         var minBounds = _camera.ScreenToWorldPoint(Vector3.zero);
-        var spawnPos = new Vector2(Random.Range(minBounds.x, maxBounds.x), Random.Range(minBounds.y, maxBounds.y));
+        var randomizer = Random.Range(0f, 1f);
+        Vector3 spawnPos = randomizer switch
+        {
+            // spawn left side of screen
+            < 0.25f => new(minBounds.x, Random.Range(minBounds.y, maxBounds.y)),
+            // spawn right side of screen
+            >= 0.25f and < 0.5f => new(maxBounds.x, Random.Range(minBounds.y, maxBounds.y)),
+            // spawn top side of the screen
+            >= 0.5f and < 0.75f => new(Random.Range(minBounds.x, maxBounds.x), maxBounds.y),
+            // spawn to bottom side of the screen
+            >= 0.75f and <= 1f => new(Random.Range(minBounds.x, maxBounds.x), minBounds.y),
+            // default always spawns on top
+            _ => new(Random.Range(minBounds.x, maxBounds.x), maxBounds.y),
+        };
         var asteroid = Instantiate(_asteroidPrefab, spawnPos, Quaternion.identity);
-        asteroid.SetDirection((Vector2)_player.transform.position - spawnPos);
+        asteroid.SetDirection(_player.transform.position - spawnPos);
     }
 }
